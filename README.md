@@ -2,6 +2,14 @@
 
 Black-box BDD QA test suite for the gRPC `DeliveryService`, built with `pytest`, `pytest-bdd`, and a Page Object Model (POM) client layer.
 
+## Tech Stack
+
+- **Language**: Python 3.10+
+- **Package Manager**: [uv](https://github.com/astral-sh/uv)
+- **RPC & Serialization**: `grpcio`, `grpcio-tools` (Protocol Buffers)
+- **Test Framework**: `pytest`, `pytest-bdd` (Gherkin BDD)
+- **Reporting**: `allure-pytest`, `pytest-html`
+
 ## Project Structure
 
 ```text
