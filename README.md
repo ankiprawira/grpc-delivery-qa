@@ -55,6 +55,13 @@ Generate an HTML test report:
 uv run pytest --html=report.html
 ```
 
+View the Allure report (results are automatically written to `allure-results/` on every `pytest` run):
+
+```bash
+brew install allure          # if not already installed
+allure serve allure-results
+```
+
 ## Test Coverage
 
 - **Orders** ([orders.feature](tests/features/orders.feature)): Creating orders, fetching by ID, and filtering with `ListOrders`.
