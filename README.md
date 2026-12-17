@@ -28,13 +28,11 @@ Black-box BDD QA test suite for the gRPC `DeliveryService`, built with `pytest`,
 
 ## Setup
 
-Create and activate a virtual environment, install dependencies, and generate the test-local protobuf stubs:
+Install dependencies with [uv](https://github.com/astral-sh/uv) and generate the test-local protobuf stubs:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -e ".[test]"
-python -m grpc_tools.protoc -I protos --python_out=tests/proto --grpc_python_out=tests/proto protos/delivery.proto
+uv sync
+uv run python -m grpc_tools.protoc -I protos --python_out=tests/proto --grpc_python_out=tests/proto protos/delivery.proto
 ```
 
 ## Running Tests
@@ -42,19 +40,19 @@ python -m grpc_tools.protoc -I protos --python_out=tests/proto --grpc_python_out
 Run the full BDD suite (automatically starts `app.server` as an isolated black-box subprocess):
 
 ```bash
-pytest
+uv run pytest
 ```
 
 Run against an already-running `DeliveryService` instance:
 
 ```bash
-GRPC_TARGET=localhost:50051 pytest
+GRPC_TARGET=localhost:50051 uv run pytest
 ```
 
 Generate an HTML test report:
 
 ```bash
-pytest --html=report.html
+uv run pytest --html=report.html
 ```
 
 ## Test Coverage
