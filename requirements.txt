@@ -1,4 +1,0 @@
-grpcio>=1.60.0
-grpcio-tools>=1.60.0
-pytest>=8.0.0
-pytest-html>=4.1.0

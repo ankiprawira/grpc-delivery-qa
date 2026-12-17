@@ -16,6 +16,9 @@ htmlcov/
 report.html
 assets/
 
+# Generated test protobufs
+tests/proto/*_pb2*.py
+
 # IDE / OS
 .DS_Store
 .vscode/
