@@ -2,6 +2,7 @@ import os
 import subprocess
 import sys
 
+import allure
 import grpc
 import pytest
 
@@ -43,3 +44,23 @@ def delivery_page():
 def ctx():
     """Mutable dictionary for sharing state between BDD steps."""
     return {}
+
+
+def pytest_bdd_before_step(request, feature, scenario, step, step_func):
+    """Start an Allure step for each Gherkin BDD step."""
+    step._allure_ctx = allure.step(f"{step.keyword} {step.name}")
+    step._allure_ctx.__enter__()
+
+
+def pytest_bdd_after_step(request, feature, scenario, step, step_func, step_func_args):
+    """Close the Allure step on success."""
+    ctx_mgr = getattr(step, "_allure_ctx", None)
+    if ctx_mgr is not None:
+        ctx_mgr.__exit__(None, None, None)
+
+
+def pytest_bdd_step_error(request, feature, scenario, step, step_func, step_func_args, exception):
+    """Close the Allure step with failure details on error."""
+    ctx_mgr = getattr(step, "_allure_ctx", None)
+    if ctx_mgr is not None:
+        ctx_mgr.__exit__(type(exception), exception, exception.__traceback__)
